@@ -1,0 +1,22 @@
+ERDEK DALIŞ KULÜBÜ — LOGO & FOTOĞRAF EKLEME REHBERİ (v3)
+========================================================
+
+1) KULÜP LOGOSU (İsteğe bağlı ama en çok etki eden detay):
+- assets/img/logo.png
+  Kulübün şeffaf arka planlı PNG logosunu bu isimle atarsanız üst menüde
+  ve alt bilgide otomatik olarak gerçek kulüp amblemi görünür.
+  Boş bırakırsanız özel tasarlanan Erdek Dalış Kulübü maske/çapa arması görünür.
+
+2) MAKRO SU ALTI FOTOĞRAFLARI (Galeri kartları için):
+- foto-6.jpg : Galeri -> Marmara Makro · Denizatı
+- foto-7.jpg : Galeri -> Erdek Körfezi · Su Altı Faunası (Denizanası vb.)
+- foto-8.jpg : Galeri -> Su Altı Tabiat Varlıkları ve Süngerler
+
+3) BÜYÜK VİTRİN & İÇ SAYFA KAPAKLARI (İsteğe bağlı, yüksek çözünürlüklü olmalı):
+- foto-1.jpg : Ana sayfa vitrini & Tanıtım Dalışı
+- foto-2.jpg : Dalış Noktaları kapağı & Tavşan Adası
+- foto-3.jpg : Eğitimler kapağı & Ana sayfa panoramik şerit
+- foto-4.jpg : Ücretler & Galeri kapağı & Gece Dalışı
+- foto-5.jpg : İletişim kapağı & Erdek Spor hikâye kartı
+
+Boş bırakılan yuvalarda otomatik yüksek çözünürlüklü su altı görselleri açılır.

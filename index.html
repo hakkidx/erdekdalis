@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana Sayfa · Marmara'nın Su Altı Kapısı | Erdek Dalış Kulübü</title>
+  <meta name="description" content="2010 yılında Erdek Belediyesi desteği ile Erdek Spor bünyesinde kurulan Erdek Dalış Kulübü: Tanıtım dalışı, Tavşan Adası, Gece dalışı ve TSSF 1-2-3 Yıldız eğitimleri." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Underwater Caustics & Bubbles (Desktop Only) -->
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="caustic-ray r1"></div>
+    <div class="caustic-ray r2"></div>
+    <div class="caustic-ray r3"></div>
+    <div class="bubble-layer" id="bubbleLayer"></div>
+  </div>
+
+  <!-- Live Dive Computer HUD (Desktop Only — Hidden <= 1024px) -->
+  <aside class="dive-hud" aria-label="Canlı Derinlik Göstergesi">
+    <div class="dive-hud-head">
+      <span>DIVE COMP</span>
+      <span class="hud-pulse"></span>
+    </div>
+    <div class="hud-depth-val"><span id="hudDepth">0.0</span><span class="hud-depth-unit">m</span></div>
+    <div class="hud-bar-track"><div class="hud-bar-fill" id="hudBarFill"></div></div>
+    <div class="hud-meta">
+      <strong id="hudBar">1.0 BAR</strong>
+      <span id="hudTemp">22°C</span>
+    </div>
+    <div class="hud-zone" id="hudZone">Yüzey · Erdek</div>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <img src="assets/img/logo.png" alt="Erdek Dalış Kulübü Logosu" class="brand-logo-img" onerror="handleLogoError(this)" />
+          <svg class="brand-fallback-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M20 3L34 8.5V19.5C34 27.8 27.9 34.4 20 37C12.1 34.4 6 27.8 6 19.5V8.5L20 3Z" stroke="#00d4ff" stroke-width="1.8" fill="rgba(0,212,255,0.08)"/>
+  <rect x="11.5" y="13.5" width="17" height="7.5" rx="3.5" stroke="#f0f9ff" stroke-width="1.6"/>
+  <path d="M20 21V29.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M14.5 26.5C15.5 29 17.6 30.2 20 30.2C22.4 30.2 24.5 29 25.5 26.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="20" cy="10" r="1.4" fill="#00d4ff"/>
+</svg>
+        </div>
+        <div class="brand-text">
+          <strong>Erdek Dalış Kulübü</strong>
+          <small>EST. 2010 · TSSF</small>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="egitimler.html">Eğitimler</a></li>
+        <li><a href="dalis-noktalari.html">Dalış Noktaları</a></li>
+        <li><a href="hizmetler-ve-galeri.html">Ücretler &amp; Galeri</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/905326148070?text=Merhaba%20Erdek%20Dal%C4%B1%C5%9F%20Kul%C3%BCb%C3%BC%2C%20dal%C4%B1%C5%9F%20ve%20e%C4%9Fitimler%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm hide-mobile"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp</span></a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Menüyü Aç"><svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Erdek Sea & Weather Telemetry Bar -->
+  <div class="weather-bar" aria-label="Erdek Anlık Hava ve Deniz Durumu">
+    <div class="container weather-inner">
+      <div class="weather-live-tag">
+        <span class="hud-pulse"></span>
+        <span>ERDEK KÖRFEZİ CANLI METEOROLOJİ</span>
+      </div>
+      <div class="weather-metrics">
+        <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Hava:</span> <strong id="wxTemp">19°C</strong></span>
+        <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg><span>Rüzgâr:</span> <strong id="wxWind">12 km/s (6.5 kt)</strong></span>
+        <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Yön:</span> <strong id="wxDir">KD (Poyraz)</strong></span>
+        <span class="dive-status-badge" id="wxStatus">● Deniz Sakin · Dalışa Uygun</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-panel">
+      <div class="row-between">
+        <strong class="text-main">Erdek Dalış Kulübü</strong>
+        <button type="button" id="mobileClose" class="mobile-close-btn" aria-label="Menüyü Kapat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <nav>
+        <a href="index.html">Ana Sayfa</a>
+        <a href="egitimler.html">Eğitimler</a>
+        <a href="dalis-noktalari.html">Dalış Noktaları</a>
+        <a href="hizmetler-ve-galeri.html">Ücretler &amp; Galeri</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+      <div class="stack-sm stack-auto-top">
+        <a href="tel:+905326148070" class="btn btn-ghost"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0532 614 80 70</span></a>
+        <a href="tel:+905442343041" class="btn btn-ghost"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0544 234 30 41</span></a>
+        <a href="https://wa.me/905326148070" target="_blank" rel="noopener" class="btn btn-whatsapp"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp İletişim</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">● 2010'dan Beri · Erdek Belediyesi &amp; Erdek Spor</span>
+          <h1>Erdek'in Derinliklerinde <span class="text-gradient">Güvenli Su Altı Keşfi</span></h1>
+          <p class="hero-lead">
+            İlk kez su altında nefes alacaklar için birebir <strong>Tanıtım Dalışı</strong>ndan, uluslararası geçerli <strong>TSSF 1–2–3 Yıldız Dalıcı Kursları</strong>na, <strong>Tavşan Adası</strong>, <strong>Marmara Adası Saraylar</strong> ve <strong>Gece Dalışları</strong>na kadar Marmara'nın mavisini uzman ekibimizle keşfedin.
+          </p>
+          <div class="hero-cta">
+            <a href="#hesaplayici" class="btn btn-primary"><span>Dalışını Planla &amp; Hesapla</span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></a>
+            <a href="https://wa.me/905326148070?text=Merhaba%20Erdek%20Dal%C4%B1%C5%9F%20Kul%C3%BCb%C3%BC%2C%20dal%C4%B1%C5%9F%20rezervasyonu%20i%C3%A7in%20bilgi%20alabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-whatsapp"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp Rezervasyon</span></a>
+            <a href="hizmetler-ve-galeri.html#videolar" class="btn btn-amber"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Su Altı Videoları</span></a>
+          </div>
+          <div class="hero-trust-row">
+            <div class="trust-pill">
+              <strong>2010</strong>
+              <span>Erdek Spor bünyesinde köklü kuruluş</span>
+            </div>
+            <div class="trust-pill">
+              <strong>17 Dal</strong>
+              <span>TSSF onaylı uzmanlık sertifikası</span>
+            </div>
+            <div class="trust-pill">
+              <strong>30m</strong>
+              <span>1★, 2★ ve 3★ liderlik eğitimi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/img/foto-1.jpg" data-slot="foto-1.jpg" alt="Erdek Dalış Kulübü Su Altı Keşfi" onerror="handleDiveImgError(this)" />
+            <div class="floating-badge">
+              <span class="hud-pulse"></span>
+              <span>Erdek Körfezi · Tavşan Adası</span>
+            </div>
+            <div class="hero-frame-overlay">
+              <div class="telemetry-strip">
+                <div class="telemetry-cell">
+                  <small>Tanıtım Dalışı</small>
+                  <strong>2.000 TL</strong>
+                </div>
+                <div class="telemetry-cell">
+                  <small>Tavşan Adası</small>
+                  <strong>2.500 TL</strong>
+                </div>
+                <div class="telemetry-cell">
+                  <small>TSSF 1-2-3★</small>
+                  <strong>15.000 TL</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIG-NUMBER STATS STRIP (Rhythm Breaker 1) -->
+    <section class="stats-band no-wave" aria-label="Kulüp Rakamları">
+      <div class="container stats-grid reveal">
+        <div class="stat-item">
+          <span class="stat-number">2010</span>
+          <span class="stat-label">Kuruluş Yılı</span>
+          <span class="stat-sub">Erdek Belediyesi &amp; Erdek Spor</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">17</span>
+          <span class="stat-label">TSSF Uzmanlık Dalı</span>
+          <span class="stat-sub">Uygulamalı sertifika programı</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">30m</span>
+          <span class="stat-label">Eğitim Derinlik Limiti</span>
+          <span class="stat-sub">1★ (18m) · 2★ (30m) · 3★ Liderlik</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4+</span>
+          <span class="stat-label">Özel Dalış Rotası</span>
+          <span class="stat-sub">Tavşan Adası, Saraylar &amp; Gece</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 MAIN PATHWAYS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Üç Ana Dalış Kulvarı</span>
+          <h2>İster İlk Nefes, İster Profesyonel Sertifika</h2>
+          <p>Erdek Dalış Kulübü'nde deneyiminiz ne olursa olsun size uygun güvenli bir su altı planı hazır.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <span class="card-tag">İlk Kez Dalacaklar</span>
+            <h3 class="card-title">Tanıtım &amp; Keşif Dalışları</h3>
+            <p class="card-desc">Hiç tüplü dalış yapmamış misafirlerimiz için eğitmen eşliğinde güvenli sığ su dalışı veya sertifikalı dalıcılar için özel rotalar.</p>
+            <ul class="check-list">
+              <li>Tanıtım Dalışı: <strong class="mono">2.000 TL</strong></li>
+              <li>Sertifikalı Dalış: <strong class="mono">2.000 TL</strong></li>
+              <li>Tavşan Adası &amp; Gece Dalışı: <strong class="mono">2.500 TL</strong></li>
+              <li>Sualtı Video-Foto Çekimi: <strong class="mono">+600 TL</strong></li>
+            </ul>
+            <a href="dalis-noktalari.html" class="btn btn-ghost btn-sm"><span>Dalış Noktalarını Gör</span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </article>
+
+          <article class="card card-featured reveal">
+            <span class="card-tag amber">TSSF Yetkili Eğitim</span>
+            <h3 class="card-title">1, 2, 3 Yıldız &amp; Uzmanlık</h3>
+            <p class="card-desc">Teorik eğitim ve gerçek Marmara deniz dalışlarıyla uluslararası geçerli TSSF / CMAS dalıcı sertifikanızı Erdek'te alın.</p>
+            <ul class="check-list">
+              <li>1 Yıldız (14+ yaş · 18m): <strong class="mono">15.000 TL</strong></li>
+              <li>2 Yıldız (15+ yaş · 30m + Gece): <strong class="mono">15.000 TL</strong></li>
+              <li>3 Yıldız (18+ yaş · Önderlik): <strong class="mono">15.000 TL</strong></li>
+              <li>17 TSSF Uzmanlık Dalı: <strong class="mono">4.000 TL</strong></li>
+            </ul>
+            <a href="egitimler.html" class="btn btn-primary btn-sm"><span>Eğitimler &amp; Simülatör</span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </article>
+
+          <article class="card reveal">
+            <span class="card-tag">Teknik &amp; Denizcilik</span>
+            <h3 class="card-title">Tüp Dolumu &amp; Şamandıra</h3>
+            <p class="card-desc">Bireysel dalıcılar, kulüpler ve Erdek'teki tekne sahipleri için profesyonel su altı teknik destek ve dolum hizmetleri.</p>
+            <ul class="check-list">
+              <li>10 lt Tüp Dolumu: <strong class="mono">500 TL</strong></li>
+              <li>10 lt Üzeri Tüp Dolumu: <strong class="mono">600 TL</strong></li>
+              <li>Şamandıra Kontrol / Temizlik: <strong class="mono">4.000 TL</strong></li>
+              <li>Temiz hava &amp; düzenli kontrol garantisi</li>
+            </ul>
+            <a href="hizmetler-ve-galeri.html" class="btn btn-ghost btn-sm"><span>Ücretler &amp; Galeri</span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANORAMIC FULL-WIDTH PHOTO BAND (Rhythm Breaker 2) -->
+    <section class="panoramic-band no-wave">
+      <img src="assets/img/foto-3.jpg" data-slot="foto-3.jpg" alt="Marmara Denizi Su Altı Keşfi" class="panoramic-bg" onerror="handleDiveImgError(this)" />
+      <div class="panoramic-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="panoramic-content reveal">
+          <span class="eyebrow">Marmara'nın Su Altı Mirası</span>
+          <h2>Erdek Mağaralarından Marmara Adası Saraylar Kıyılarına</h2>
+          <p class="mb-md">
+            Sadece dalış eğitimi vermiyor; su altı kültür ve tabiat varlıklarını kayıt altına alıyor, çevre bilincini gelecek kuşaklara aktarıyoruz. Gerçek dalış kayıtlarımızı sinema modunda izleyebilirsiniz.
+          </p>
+          <div class="row-wrap-md">
+            <a href="hizmetler-ve-galeri.html#videolar" class="btn btn-amber"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Kulüp Videolarını İzle</span></a>
+            <a href="dalis-noktalari.html" class="btn btn-ghost"><span>Rotaları İncele</span><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUB MISSION / 2010 STORY -->
+    <section class="section">
+      <div class="container">
+        <div class="spot-detail reveal">
+          <div class="spot-photo">
+            <img src="assets/img/foto-5.jpg" data-slot="foto-5.jpg" alt="Erdek Dalış Kulübü Tekne ve Ekip" onerror="handleDiveImgError(this)" />
+          </div>
+          <div>
+            <span class="eyebrow">2010'dan Bugüne Kurumsal Güven</span>
+            <h2 class="card-title-lg">Erdek Belediyesi Desteği &amp; Erdek Spor Çatısı</h2>
+            <p class="mb-sm">
+              <strong>Erdek Dalış Kulübü</strong>, bölgede dalış sporunu yaygınlaştırmak, turizmi çeşitlendirmek, bununla birlikte çevre bilinci oluşturup su altı kültür ve tabiat varlıklarının tüm halkımıza tanıtılması amacı ile <strong>2010 yılında Erdek Belediyesi desteği ile Erdek Spor bünyesinde</strong> kurulmuştur.
+            </p>
+            <p class="note-sm mb-md">
+              15 yılı aşkın saha tecrübemizle yalnızca bir dalış noktası değil; su altı doğasını koruyan, disiplinli eğitim veren ve her yaştan deniz tutkununun güvenle dalış yaptığı bir kulüp kültürü sunuyoruz.
+            </p>
+            <div class="row-wrap">
+              <a href="tel:+905326148070" class="btn btn-ghost btn-sm mono"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0532 614 80 70</span></a>
+              <a href="tel:+905442343041" class="btn btn-ghost btn-sm mono"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0544 234 30 41</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUOTE CALCULATOR -->
+    <section class="section" id="hesaplayici">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Canlı Planlama Aracı</span>
+          <h2>Dalış &amp; Ek Hizmet Hesaplayıcı</h2>
+          <p>Katılmak istediğiniz dalış veya kursu, kişi sayısını ve isterseniz sualtı video-foto çekimini seçin; toplam tutarı anında görün ve tek tıkla WhatsApp'tan rezervasyon oluşturun.</p>
+        </div>
+
+        <div class="calc-shell reveal">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="calcService">1. Dalış, Eğitim veya Hizmet Seçin</label>
+              <select id="calcService" class="select">
+                <option value="tanitim">Tanıtım Dalışı (İlk Kez Dalacaklar) — 2.000 TL</option>
+                <option value="tavsan">Tavşan Adası Dalışı — 2.500 TL</option>
+                <option value="sertifikali">Sertifikalı Dalış (Erdek / Marmara Adası) — 2.000 TL</option>
+                <option value="gece">Gece Dalışı — 2.500 TL</option>
+                <option value="yildiz1">1 Yıldız Dalıcı Kursu (TSSF) — 15.000 TL</option>
+                <option value="yildiz2">2 Yıldız Dalıcı Kursu (TSSF) — 15.000 TL</option>
+                <option value="yildiz3">3 Yıldız Dalıcı Kursu (TSSF) — 15.000 TL</option>
+                <option value="uzmanlik">TSSF Uzmanlık Kursu (17 Daldan Biri) — 4.000 TL</option>
+                <option value="samandira">Şamandıra Kontrol / Temizlik — 4.000 TL</option>
+              </select>
+            </div>
+
+            <div class="grid-2 grid-gap-sm">
+              <div class="field-group">
+                <span class="field-label">2. Kişi / Adet Sayısı</span>
+                <div class="stepper">
+                  <button type="button" id="qtyMinus" aria-label="Azalt">−</button>
+                  <span id="qtyVal">1</span>
+                  <button type="button" id="qtyPlus" aria-label="Artır">+</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calcDate">3. Planlanan Tarih (Opsiyonel)</label>
+                <input type="date" id="calcDate" class="input" />
+              </div>
+            </div>
+
+            <div class="field-group mb-0">
+              <span class="field-label">4. Ek Hizmetler (İsteğe Bağlı)</span>
+              <div class="addon-grid">
+                <label class="addon-tile">
+                  <input type="checkbox" class="calc-addon" value="videoFoto" />
+                  <div>
+                    <strong>Sualtı Video-Foto</strong>
+                    <small>+600 TL / kişi</small>
+                  </div>
+                </label>
+                <label class="addon-tile">
+                  <input type="checkbox" class="calc-addon" value="tup10" />
+                  <div>
+                    <strong>10 lt Tüp Dolumu</strong>
+                    <small>+500 TL / kişi</small>
+                  </div>
+                </label>
+                <label class="addon-tile">
+                  <input type="checkbox" class="calc-addon" value="tup10Plus" />
+                  <div>
+                    <strong>10 lt Üzeri Tüp Dolumu</strong>
+                    <small>+600 TL / kişi</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div>
+              <span class="card-tag">Anlık Plan Özeti</span>
+              <div class="summary-lines" id="calcLines"></div>
+            </div>
+            <div>
+              <div class="summary-total">
+                <span>Tahmini Toplam</span>
+                <strong id="calcTotal">2.000 TL</strong>
+              </div>
+              <a id="calcWaBtn" href="https://wa.me/905326148070" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full">
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>Bu Planı WhatsApp'tan Gönder</span>
+              </a>
+              <p class="note-sm text-center mt-sm">
+                Ön ödeme gerekmez · Eğitmenlerimizle tarih ve hava durumunu teyit edersiniz.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-STEP SMART WIZARD -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">30 Saniyede Doğru Rota</span>
+          <h2>Hangi Dalış veya Kurs Sana Uygun?</h2>
+          <p>3 kısa soruyu yanıtla; yaş, deneyim ve hedefine göre TSSF kurallarına tam uyumlu en doğru programı anında çıkaralım.</p>
+        </div>
+
+        <div class="wizard-card reveal">
+          <div class="wizard-pips">
+            <div class="wizard-pip active" id="wPip0"></div>
+            <div class="wizard-pip" id="wPip1"></div>
+            <div class="wizard-pip" id="wPip2"></div>
+          </div>
+          <div id="wizardBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIVER TESTIMONIALS (Rhythm Breaker 3) -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dalıcı Deneyimleri</span>
+          <h2>Erdek'te Su Altıyla Tanışanlar Ne Diyor?</h2>
+          <p>İlk tanıtım dalışından TSSF 2 Yıldız eğitimine kadar kulübümüzle dalış yapan misafirlerimizin öne çıkardığı deneyimler.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="star-row mb-sm" aria-label="5 üzerinden 5 yıldız"><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <p class="testimonial-quote">
+                "Hayatımda ilk kez tüplü dalış yaptım ve başta çok heyecanlıydım. Eğitmenlerin sakin anlatımı ve su altında birebir eşlik etmesi sayesinde bütün tedirginliğim 2 dakikada geçti. Video çekimi de harika bir anı oldu."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <strong>Merve K.</strong>
+              <span>Tanıtım Dalışı · Erdek Körfezi</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="star-row mb-sm" aria-label="5 üzerinden 5 yıldız"><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <p class="testimonial-quote">
+                "1 Yıldız TSSF eğitimimi Erdek Dalış Kulübü'nde tamamladım. Teorik derslerde her detayı acele etmeden anlattılar, 5 deniz dalışında yüzerlik ve ekipman kontrolünü gerçekten oturttuk."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <strong>Emre T.</strong>
+              <span>TSSF 1 Yıldız Dalıcı Mezunu</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="star-row mb-sm" aria-label="5 üzerinden 5 yıldız"><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <p class="testimonial-quote">
+                "Tavşan Adası ve gece dalışı organizasyonları çok düzenli. Marmara'da bu kadar zengin makro canlılık ve denizatı göreceğimi beklemiyordum; İstanbul'dan hafta sonu kaçamağı için en iyi adres."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <strong>Hakan D.</strong>
+              <span>2 Yıldız Sertifikalı Dalıcı</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA BAND -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="max-w-md">
+            <span class="eyebrow mb-sm">Erdek Körfezi Seni Bekliyor</span>
+            <h2 class="cta-title">Hafta Sonu İçin Yerini Ayırt</h2>
+            <p>Hava ve deniz koşullarına göre günlük tekne çıkış saatlerini öğrenmek veya grup rezervasyonu yapmak için doğrudan arayabilir ya da WhatsApp'tan yazabilirsiniz.</p>
+          </div>
+          <div class="row-wrap-md">
+            <a href="https://wa.me/905326148070?text=Merhaba%20Erdek%20Dal%C4%B1%C5%9F%20Kul%C3%BCb%C3%BC%2C%20bu%20hafta%20sonu%20i%C3%A7in%20m%C3%BCsaitlik%20sorabilir%20miyim%3F" target="_blank" rel="noopener" class="btn btn-whatsapp"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp İletişim</span></a>
+            <a href="tel:+905326148070" class="btn btn-ghost mono"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0532 614 80 70</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand mb-sm">
+            <div class="brand-mark">
+          <img src="assets/img/logo.png" alt="Erdek Dalış Kulübü Logosu" class="brand-logo-img" onerror="handleLogoError(this)" />
+          <svg class="brand-fallback-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M20 3L34 8.5V19.5C34 27.8 27.9 34.4 20 37C12.1 34.4 6 27.8 6 19.5V8.5L20 3Z" stroke="#00d4ff" stroke-width="1.8" fill="rgba(0,212,255,0.08)"/>
+  <rect x="11.5" y="13.5" width="17" height="7.5" rx="3.5" stroke="#f0f9ff" stroke-width="1.6"/>
+  <path d="M20 21V29.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M14.5 26.5C15.5 29 17.6 30.2 20 30.2C22.4 30.2 24.5 29 25.5 26.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="20" cy="10" r="1.4" fill="#00d4ff"/>
+</svg>
+        </div>
+            <div class="brand-text">
+              <strong>Erdek Dalış Kulübü</strong>
+              <small>40°23'55"K 27°47'35"D</small>
+            </div>
+          </div>
+          <p class="footer-desc">
+            2010 yılında Erdek Belediyesi desteği ile Erdek Spor bünyesinde kurulan kulübümüz; bölgede dalış sporunu yaygınlaştırmak, çevre bilinci oluşturmak ve su altı mirasını tanıtmak için hizmet vermektedir.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sayfalar</h4>
+          <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="egitimler.html">TSSF Eğitimler &amp; 17 Uzmanlık</a></li>
+            <li><a href="dalis-noktalari.html">Dalış Noktaları &amp; Tavşan Adası</a></li>
+            <li><a href="hizmetler-ve-galeri.html">Ücretler &amp; Galeri</a></li>
+            <li><a href="iletisim.html">İletişim &amp; SSS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popüler Hizmetler</h4>
+          <ul>
+            <li><a href="dalis-noktalari.html">Tanıtım Dalışı · 2.000 TL</a></li>
+            <li><a href="dalis-noktalari.html">Tavşan Adası Dalışı · 2.500 TL</a></li>
+            <li><a href="dalis-noktalari.html">Gece Dalışı · 2.500 TL</a></li>
+            <li><a href="egitimler.html">1-2-3 Yıldız TSSF Kursu · 15.000 TL</a></li>
+            <li><a href="hizmetler-ve-galeri.html">Tüp Dolumu &amp; Şamandıra Bakımı</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Doğrudan İletişim</h4>
+          <ul>
+            <li><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Erdek / Balıkesir · Marmara Denizi</span></li>
+            <li><a href="tel:+905326148070" class="mono"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0532 614 80 70</span></a></li>
+            <li><a href="tel:+905442343041" class="mono"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0544 234 30 41</span></a></li>
+            <li><a href="mailto:bilgi@erdekdalis.com" class="mono"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>bilgi@erdekdalis.com</span></a></li>
+            <li class="mt-xs">
+              <a href="https://wa.me/905326148070?text=Merhaba%20Erdek%20Dal%C4%B1%C5%9F%20Kul%C3%BCb%C3%BC%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp'tan Yaz</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span class="year-now">2026</span> Erdek Dalış Kulübü · Erdek Spor Bünyesinde (Kuruluş 2010)</span>
+        <span class="mono">TSSF Yetkili · 17 Uzmanlık Dalı · bilgi@erdekdalis.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
