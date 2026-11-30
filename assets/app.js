@@ -130,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initExtras();
   initDiveLog();
   initMoonNotes();
+  initGoogleReviews();
 
   document.querySelectorAll(".year-now").forEach((el) => {
     el.textContent = new Date().getFullYear();
@@ -992,5 +993,183 @@ function initMoonNotes() {
 
     dateEl.addEventListener("change", update);
     selEl.addEventListener("change", update);
+  });
+}
+
+
+/* 14. Live Google Reviews via Featurable API (Original Turkish Text Only) */
+function initGoogleReviews() {
+  const grid = document.getElementById("reviewsGrid");
+  if (!grid) return;
+
+  const widgetId = grid.dataset.featurableId || "f40f396f-c6be-442e-98ba-cac5e0567d65";
+  const ratingBar = document.getElementById("googleRatingBar");
+  const fallbackMapsUrl = "https://www.google.com/maps/search/?api=1&query=Erdek+Dalis+Kulubu+Balikesir";
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function parseStars(val) {
+    if (typeof val === "number") return Math.max(1, Math.min(5, Math.round(val)));
+    const map = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };
+    const k = String(val || "").toUpperCase().trim();
+    if (map[k]) return map[k];
+    const n = parseFloat(k);
+    return Number.isFinite(n) ? Math.max(1, Math.min(5, Math.round(n))) : 5;
+  }
+
+  function extractOriginalText(r) {
+    let raw = "";
+    if (r && typeof r.originalText === "string" && r.originalText.trim()) {
+      raw = r.originalText;
+    } else if (r && r.originalText && typeof r.originalText.text === "string" && r.originalText.text.trim()) {
+      raw = r.originalText.text;
+    } else if (r && typeof r.originalComment === "string" && r.originalComment.trim()) {
+      raw = r.originalComment;
+    } else if (r && typeof r.comment === "string" && r.comment.trim()) {
+      raw = r.comment;
+    } else if (r && typeof r.text === "string" && r.text.trim()) {
+      raw = r.text;
+    } else if (r && r.text && typeof r.text.text === "string" && r.text.text.trim()) {
+      raw = r.text.text;
+    } else if (r && typeof r.reviewText === "string" && r.reviewText.trim()) {
+      raw = r.reviewText;
+    }
+
+    raw = String(raw || "").trim();
+    if (!raw) return "";
+
+    // Google API "İngilizce Çeviri \n\n(Original)\nOrijinal Türkçe Metin" formatını temizle
+    const origMatch = raw.match(/(?:\r?\n)+\s*\((?:Original|Orijinal)\)\s*(?:\r?\n)+([\s\S]+)$/i);
+    if (origMatch && origMatch[1] && origMatch[1].trim()) {
+      return origMatch[1].trim();
+    }
+
+    return raw;
+  }
+
+  function formatReviewDateTR(isoStr, relStr) {
+    if (isoStr) {
+      const d = new Date(isoStr);
+      if (!Number.isNaN(d.getTime())) {
+        const months = [
+          "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+          "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+        ];
+        return `${months[d.getMonth()]} ${d.getFullYear()} · Google Yorumu`;
+      }
+    }
+    return relStr ? `${relStr} · Google Yorumu` : "Google Haritalar Yorumu";
+  }
+
+  function renderStarSvgRow(count) {
+    const star = '<svg class="ico-sm ico-fill-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    return `<div class="star-row mb-sm" aria-label="5 üzerinden ${count} yıldız">${star.repeat(count)}</div>`;
+  }
+
+  async function fetchWidgetData() {
+    const endpoints = [
+      `https://featurable.com/api/v2/widgets/${widgetId}`,
+      `https://featurable.com/api/v1/widgets/${widgetId}`
+    ];
+    for (const url of endpoints) {
+      try {
+        const res = await fetch(url, { headers: { Accept: "application/json" } });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const widget = data && data.widget ? data.widget : data;
+        const reviews = Array.isArray(widget && widget.reviews)
+          ? widget.reviews
+          : Array.isArray(data && data.reviews)
+            ? data.reviews
+            : [];
+        if (reviews.length) {
+          return { widget, reviews };
+        }
+      } catch (_) {
+        // Sonraki uç noktayı dene
+      }
+    }
+    return null;
+  }
+
+  fetchWidgetData().then((payload) => {
+    if (!payload) return;
+    const { widget, reviews } = payload;
+
+    const loc = (widget && (widget.gbpLocation || widget.location)) || {};
+    const avg = Number(loc.averageRating || widget.averageRating || 0);
+    const total = Number(loc.totalReviewCount || widget.totalReviewCount || reviews.length);
+    const mapsUri = loc.writeAReviewUri || loc.mapsUri || widget.googleMapsUri || fallbackMapsUrl;
+
+    if (ratingBar && (avg > 0 || total > 0)) {
+      const scoreText = avg > 0 ? `${avg.toFixed(1)} ★` : "5.0 ★";
+      ratingBar.innerHTML = `
+        <span>Google Puanı:</span>
+        <span class="g-score">${escapeHtml(scoreText)}</span>
+        <span>(${escapeHtml(total)} doğrulanmış yorum)</span>
+        <a href="${escapeHtml(mapsUri)}" target="_blank" rel="noopener" class="g-link">Google'da Gör &amp; Yorum Yaz</a>
+      `;
+      ratingBar.hidden = false;
+    }
+
+    const normalized = reviews
+      .map((r) => {
+        const text = extractOriginalText(r);
+        const stars = parseStars(r.rating != null ? r.rating : r.starRating);
+        const authorName =
+          (r.author && r.author.name) ||
+          (r.reviewer && r.reviewer.displayName) ||
+          r.authorName ||
+          "Google Kullanıcısı";
+        const dateLabel = formatReviewDateTR(
+          r.publishedAt || r.createTime || r.updateTime,
+          r.relativePublishTimeDescription
+        );
+        return { text, stars, authorName, dateLabel };
+      })
+      .filter((item) => item.text.length > 0 && item.stars >= 4);
+
+    if (!normalized.length) return;
+
+    const displayCount = normalized.length >= 6 ? 6 : normalized.length >= 3 ? 3 : normalized.length;
+    const selected = normalized.slice(0, displayCount);
+
+    grid.innerHTML = selected
+      .map((item, idx) => {
+        const isLong = item.text.length > 240;
+        const shortText = isLong ? `${item.text.slice(0, 235).trim()}...` : item.text;
+        return `
+          <article class="testimonial-card reveal visible">
+            <div>
+              ${renderStarSvgRow(item.stars)}
+              <p class="testimonial-quote" data-full="${escapeHtml(item.text)}" data-short="${escapeHtml(shortText)}">"${escapeHtml(shortText)}"</p>
+              ${isLong ? `<button type="button" class="review-more-btn" data-review-toggle="${idx}">Devamını oku</button>` : ""}
+            </div>
+            <div class="testimonial-author">
+              <strong>${escapeHtml(item.authorName)}</strong>
+              <span>${escapeHtml(item.dateLabel)}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-review-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const quoteEl = btn.previousElementSibling;
+        if (!quoteEl) return;
+        const expanded = btn.dataset.expanded === "1";
+        quoteEl.textContent = `"${expanded ? quoteEl.dataset.short : quoteEl.dataset.full}"`;
+        btn.textContent = expanded ? "Devamını oku" : "Küçült";
+        btn.dataset.expanded = expanded ? "0" : "1";
+      });
+    });
   });
 }
