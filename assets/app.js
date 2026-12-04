@@ -210,7 +210,7 @@ function initLiveErdekWeather() {
   function applyMetrics(temp, windKmh, windDeg, isFallback) {
     const knots = (windKmh * 0.539957).toFixed(1);
     tempEl.textContent = `${Math.round(temp)}°C`;
-    windEl.textContent = `${Math.round(windKmh)} km/s (${knots} kt)`;
+    windEl.textContent = `${Math.round(windKmh)} km/h (${knots} kt)`;
     if (dirEl) dirEl.textContent = degToCompass(windDeg);
 
     if (windKmh <= 24) {

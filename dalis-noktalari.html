@@ -9,6 +9,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
+  <script>
+    window.handleLogoError = function (img) {
+      const wrap = img.closest(".brand-mark");
+      if (wrap) wrap.classList.add("logo-fallback");
+    };
+    window.handleDiveImgError = function (img) {
+      const slot = img.dataset.slot || "foto-1.jpg";
+      const photos = {
+        "foto-1.jpg": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+        "foto-2.jpg": "https://images.unsplash.com/photo-1682687982501-1e58ab814714?auto=format&fit=crop&w=1200&q=80",
+        "foto-3.jpg": "https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&w=1200&q=80",
+        "foto-4.jpg": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=1200&q=80",
+        "foto-5.jpg": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
+        "foto-6.jpg": "https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1200&q=80",
+        "foto-7.jpg": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+        "foto-8.jpg": "https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=1200&q=80"
+      };
+      if (photos[slot]) {
+        img.src = photos[slot];
+        const box = img.closest("figure, .spot-photo, .hero-frame");
+        if (box) box.classList.add("is-sample");
+      } else {
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='#0b3b5c'/><stop offset='100%' stop-color='#031220'/></linearGradient></defs><rect width='800' height='520' fill='url(#g)'/><text x='50%' y='48%' fill='#00d4ff' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle'>Erdek Dalış Kulübü</text><text x='50%' y='56%' fill='#a8cbe6' font-family='monospace' font-size='14' text-anchor='middle'>ERDEK DALIŞ KULÜBÜ · 2010</text></svg>");
+      }
+    };
+  </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -80,7 +106,7 @@
       </div>
       <div class="weather-metrics">
         <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Hava:</span> <strong id="wxTemp">19°C</strong></span>
-        <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg><span>Rüzgâr:</span> <strong id="wxWind">12 km/s (6.5 kt)</strong></span>
+        <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg><span>Rüzgâr:</span> <strong id="wxWind">12 km/h (6.5 kt)</strong></span>
         <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Yön:</span> <strong id="wxDir">KD (Poyraz)</strong></span>
         <span class="dive-status-badge" id="wxStatus">● Deniz Sakin · Dalışa Uygun</span>
       </div>
@@ -116,7 +142,7 @@
       <div class="container">
         <span class="eyebrow">Erdek Körfezi &amp; Marmara Adası Hattı</span>
         <h1>Dalış Noktaları &amp; <span class="text-gradient">Deniz Deneyimleri</span></h1>
-        <p>Marmara Denizi'nin en sakin ve biyolojik çeşitliliği en zengin koylarında; ister ilk tanıtım dalışınızı, ister Tavşan Adası, Marmara Adası Saraylar ve gece dalışı macerasını yaşayın.</p>
+        <p>Marmara Denizi'nin sakin koylarında; ilk tanıtım dalışınızı veya Tavşan Adası, Marmara Adası Saraylar ve gece dalışlarını yaşayabilirsiniz.</p>
       </div>
     </section>
 
