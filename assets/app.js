@@ -4,6 +4,8 @@
 
 document.documentElement.classList.add("js-enabled");
 
+initScrollDepthGauge();
+
 const SVG_ICONS = {
   whatsapp: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
   fish: '<svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C5.4 9.5 3.6 8.6 2 8c.6 1.5.9 2.8.9 4s-.3 2.5-.9 4c1.6-.6 3.4-1.5 5-2.67"/></svg>',
@@ -66,6 +68,45 @@ function makeOfflineSvg(label) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
+/* Scroll Depth Gauge (0m → 30m) — minimal vertical track, injected on all pages */
+function initScrollDepthGauge() {
+  if (document.querySelector(".depth-gauge")) return;
+
+  const gauge = document.createElement("aside");
+  gauge.className = "depth-gauge";
+  gauge.setAttribute("aria-hidden", "true");
+  gauge.innerHTML = `
+    <span class="label top">0m</span>
+    <div class="track">
+      <div class="fill"></div>
+      <div class="marker">
+        <div class="dot"></div>
+        <span class="readout">0.0m</span>
+      </div>
+    </div>
+    <span class="label bottom">30m</span>
+  `;
+  document.body.appendChild(gauge);
+
+  const fill = gauge.querySelector(".fill");
+  const marker = gauge.querySelector(".marker");
+  const readout = gauge.querySelector(".readout");
+
+  function update() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const depth = ratio * 30;
+
+    fill.style.height = (ratio * 100) + "%";
+    marker.style.top = (ratio * 100) + "%";
+    readout.textContent = depth.toFixed(1) + "m";
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 window.handleLogoError = function (img) {
   const wrap = img.closest(".brand-mark");
   if (wrap) wrap.classList.add("logo-fallback");
@@ -113,8 +154,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (typeof fn === "function") fn(img);
     }
   });
-  initBubbles();
-  initDiveComputerHUD();
   initLiveErdekWeather();
   initRevealObserver();
   initMobileNav();
@@ -137,64 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* 1. Ambient Underwater Bubbles (Desktop only; hidden via CSS <= 1024px) */
-function initBubbles() {
-  const layer = document.getElementById("bubbleLayer");
-  if (!layer || window.innerWidth <= 1024) return;
-  const count = 16;
-  const frag = document.createDocumentFragment();
-  for (let i = 0; i < count; i++) {
-    const b = document.createElement("span");
-    b.className = "bubble";
-    const size = 5 + Math.random() * 14;
-    b.style.width = size + "px";
-    b.style.height = size + "px";
-    b.style.left = Math.random() * 100 + "%";
-    b.style.animationDuration = (9 + Math.random() * 14) + "s";
-    b.style.animationDelay = (-Math.random() * 16) + "s";
-    frag.appendChild(b);
-  }
-  layer.appendChild(frag);
-}
-
-/* 2. Live Dive Computer HUD & Scroll Progress */
-function initDiveComputerHUD() {
-  const progress = document.getElementById("scrollProgress");
-  const hudDepth = document.getElementById("hudDepth");
-  const hudBar = document.getElementById("hudBar");
-  const hudBarFill = document.getElementById("hudBarFill");
-  const hudZone = document.getElementById("hudZone");
-  const hudTemp = document.getElementById("hudTemp");
-
-  function updateHUD() {
-    const doc = document.documentElement;
-    const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
-    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-
-    if (progress) progress.style.width = (ratio * 100).toFixed(1) + "%";
-    doc.style.setProperty("--depth-tint", ratio.toFixed(3));
-
-    const depth = ratio * 30;
-    const bar = 1 + depth / 10;
-    const temp = (22 - ratio * 7).toFixed(0);
-
-    let zone = "Yüzey · Erdek";
-    if (depth >= 24) zone = "30m · 2★ Derin";
-    else if (depth >= 14) zone = "18m · 1★ Limiti";
-    else if (depth >= 4) zone = "5m · Tanıtım";
-
-    if (hudDepth) hudDepth.textContent = depth.toFixed(1);
-    if (hudBar) hudBar.textContent = bar.toFixed(1) + " BAR";
-    if (hudTemp) hudTemp.textContent = temp + "°C";
-    if (hudZone) hudZone.textContent = zone;
-    if (hudBarFill) hudBarFill.style.height = Math.max(4, ratio * 100) + "%";
-  }
-
-  window.addEventListener("scroll", updateHUD, { passive: true });
-  updateHUD();
-}
-
-/* 3. Live Erdek Weather & Sea Condition Bar (Open-Meteo API) */
+/* 2. Live Erdek Weather & Sea Condition Bar (Open-Meteo API) */
 function initLiveErdekWeather() {
   const tempEl = document.getElementById("wxTemp");
   const windEl = document.getElementById("wxWind");
@@ -214,11 +196,11 @@ function initLiveErdekWeather() {
     if (dirEl) dirEl.textContent = degToCompass(windDeg);
 
     if (windKmh <= 24) {
-      statusEl.className = "dive-status-badge";
-      statusEl.textContent = isFallback ? "● Erdek Körfezi Dalışa Uygun" : "● Deniz Sakin · Dalışa Uygun";
+      statusEl.className = "wx-status";
+      statusEl.innerHTML = '<span class="status-dot" aria-hidden="true"></span><span>Deniz Sakin · Dalışa Uygun</span>';
     } else {
-      statusEl.className = "dive-status-badge warn";
-      statusEl.textContent = "▲ Rüzgârlı · Kıyı Koyu Planlanır";
+      statusEl.className = "wx-status";
+      statusEl.innerHTML = '<span class="status-dot" aria-hidden="true"></span><span>Rüzgârlı · Kıyı Koyu Planlanır</span>';
     }
   }
 

@@ -7,7 +7,7 @@
   <meta name="description" content="Erdek Körfezi, Tavşan Adası Dalışı (2.500 TL), Marmara Adası Saraylar, Tanıtım Dalışı (2.000 TL), Sertifikalı Dalış (2.000 TL) ve Gece Dalışı (2.500 TL)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/style.css" />
   <script>
     window.handleLogoError = function (img) {
@@ -39,29 +39,6 @@
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Ambient Underwater Caustics & Bubbles (Desktop Only) -->
-  <div class="ocean-bg" aria-hidden="true">
-    <div class="caustic-ray r1"></div>
-    <div class="caustic-ray r2"></div>
-    <div class="caustic-ray r3"></div>
-    <div class="bubble-layer" id="bubbleLayer"></div>
-  </div>
-
-  <!-- Live Dive Computer HUD (Desktop Only — Hidden <= 1024px) -->
-  <aside class="dive-hud" aria-label="Canlı Derinlik Göstergesi">
-    <div class="dive-hud-head">
-      <span>DIVE COMP</span>
-      <span class="hud-pulse"></span>
-    </div>
-    <div class="hud-depth-val"><span id="hudDepth">0.0</span><span class="hud-depth-unit">m</span></div>
-    <div class="hud-bar-track"><div class="hud-bar-fill" id="hudBarFill"></div></div>
-    <div class="hud-meta">
-      <strong id="hudBar">1.0 BAR</strong>
-      <span id="hudTemp">22°C</span>
-    </div>
-    <div class="hud-zone" id="hudZone">Yüzey · Erdek</div>
-  </aside>
-
   <!-- Site Header -->
   <header class="site-header">
     <div class="container nav-wrap">
@@ -69,16 +46,16 @@
         <div class="brand-mark">
           <img src="assets/img/logo.png" alt="Erdek Dalış Kulübü Logosu" class="brand-logo-img" onerror="handleLogoError(this)" />
           <svg class="brand-fallback-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-  <path d="M20 3L34 8.5V19.5C34 27.8 27.9 34.4 20 37C12.1 34.4 6 27.8 6 19.5V8.5L20 3Z" stroke="#00d4ff" stroke-width="1.8" fill="rgba(0,212,255,0.08)"/>
-  <rect x="11.5" y="13.5" width="17" height="7.5" rx="3.5" stroke="#f0f9ff" stroke-width="1.6"/>
-  <path d="M20 21V29.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
-  <path d="M14.5 26.5C15.5 29 17.6 30.2 20 30.2C22.4 30.2 24.5 29 25.5 26.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
-  <circle cx="20" cy="10" r="1.4" fill="#00d4ff"/>
+  <path d="M20 3L34 8.5V19.5C34 27.8 27.9 34.4 20 37C12.1 34.4 6 27.8 6 19.5V8.5L20 3Z" stroke="#eef0f5" stroke-width="1.5"/>
+  <rect x="11.5" y="13.5" width="17" height="7.5" rx="3.5" stroke="#38bdf8" stroke-width="1.5"/>
+  <path d="M20 21V29.5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M14.5 26.5C15.5 29 17.6 30.2 20 30.2C22.4 30.2 24.5 29 25.5 26.5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="20" cy="10" r="1.4" stroke="#eef0f5" stroke-width="1.5" fill="none"/>
 </svg>
         </div>
         <div class="brand-text">
           <strong>Erdek Dalış Kulübü</strong>
-          <small>EST. 2010 · TSSF</small>
+          <small>Est. 2010 · TSSF</small>
         </div>
       </a>
 
@@ -101,14 +78,13 @@
   <div class="weather-bar" aria-label="Erdek Anlık Hava ve Deniz Durumu">
     <div class="container weather-inner">
       <div class="weather-live-tag">
-        <span class="hud-pulse"></span>
-        <span>ERDEK KÖRFEZİ CANLI METEOROLOJİ</span>
+        <span>Erdek Körfezi canlı meteoroloji</span>
       </div>
       <div class="weather-metrics">
         <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><span>Hava:</span> <strong id="wxTemp">19°C</strong></span>
         <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg><span>Rüzgâr:</span> <strong id="wxWind">12 km/h (6.5 kt)</strong></span>
         <span class="weather-pill"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Yön:</span> <strong id="wxDir">KD (Poyraz)</strong></span>
-        <span class="dive-status-badge" id="wxStatus">● Deniz Sakin · Dalışa Uygun</span>
+        <div class="wx-status"><span class="status-dot" aria-hidden="true"></span><span>Deniz Sakin · Dalışa Uygun</span></div>
       </div>
     </div>
   </div>
@@ -141,7 +117,7 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="container">
         <span class="eyebrow">Erdek Körfezi &amp; Marmara Adası Hattı</span>
-        <h1>Dalış Noktaları &amp; <span class="text-gradient">Deniz Deneyimleri</span></h1>
+        <h1>Dalış Noktaları &amp; Deniz Deneyimleri</h1>
         <p>Marmara Denizi'nin sakin koylarında; ilk tanıtım dalışınızı veya Tavşan Adası, Marmara Adası Saraylar ve gece dalışlarını yaşayabilirsiniz.</p>
       </div>
     </section>
@@ -167,7 +143,7 @@
             <img id="spotImg" src="assets/img/foto-2.jpg" data-slot="foto-2.jpg" alt="Tavşan Adası Dalış Bölgesi" onerror="handleDiveImgError(this)" />
           </div>
           <div>
-            <span class="card-tag amber" id="spotBadge">En Popüler Rota · 2.500 TL</span>
+            <span class="card-tag" id="spotBadge">En Popüler Rota · 2.500 TL</span>
             <h2 id="spotTitle" class="card-title-lg">Tavşan Adası Dalış Bölgesi</h2>
             <p id="spotDesc">Erdek Körfezi'nin simgesi Tavşan Adası çevresi; kayalık duvarları, zengin balık popülasyonu ve makro su altı canlılığıyla favori rotamızdır.</p>
             <div class="spot-metrics">
@@ -187,7 +163,7 @@
             <div class="species-tags" id="spotSpecies"></div>
             <div class="row-wrap">
               <a id="spotWaBtn" href="https://wa.me/905326148070" target="_blank" rel="noopener" class="btn btn-whatsapp"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>Bu Rota İçin Rezervasyon</span></a>
-              <a href="hizmetler-ve-galeri.html#videolar" class="btn btn-amber"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Rota Videolarını İzle</span></a>
+              <a href="hizmetler-ve-galeri.html#videolar" class="btn btn-ghost"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Rota Videolarını İzle</span></a>
             </div>
           </div>
         </div>
@@ -206,7 +182,7 @@
           <article class="card reveal">
             <div class="row-between mb-sm">
               <span class="card-tag mb-0">Deneyim Gerekmez</span>
-              <strong class="mono text-cyan">2.000 TL</strong>
+              <strong class="mono">2.000 TL</strong>
             </div>
             <h3 class="card-title">Tanıtım Dalışı (Discovery)</h3>
             <p class="card-desc">Tüplü dalışı ilk kez deneyimlemek isteyen misafirlerimiz için kısa bilgilendirme sonrası tüm dalış ekipmanları dahil, birebir eğitmen kontrolünde güvenli su altı deneyimi.</p>
@@ -219,8 +195,8 @@
 
           <article class="card reveal">
             <div class="row-between mb-sm">
-              <span class="card-tag amber mb-0">Özel Ada Rotası</span>
-              <strong class="mono text-amber">2.500 TL</strong>
+              <span class="card-tag mb-0">Özel Ada Rotası</span>
+              <strong class="mono">2.500 TL</strong>
             </div>
             <h3 class="card-title">Tavşan Adası Dalışı</h3>
             <p class="card-desc">Erdek'in gözdesi Tavşan Adası çevresindeki kayalık resiflerde, berrak su görüşü ve zengin Marmara canlılığı eşliğinde özel tekne dalışı.</p>
@@ -234,7 +210,7 @@
           <article class="card reveal">
             <div class="row-between mb-sm">
               <span class="card-tag mb-0">Bröveli Dalıcılar</span>
-              <strong class="mono text-cyan">2.000 TL</strong>
+              <strong class="mono">2.000 TL</strong>
             </div>
             <h3 class="card-title">Sertifikalı Dalış</h3>
             <p class="card-desc">TSSF / CMAS, PADI veya SSI geçerli sertifikasına sahip dalıcılar için Erdek Körfezi ve Marmara Adası Saraylar hattında rehberli günlük dalışlar.</p>
@@ -247,8 +223,8 @@
 
           <article class="card reveal">
             <div class="row-between mb-sm">
-              <span class="card-tag amber mb-0">Gece Keşfi</span>
-              <strong class="mono text-amber">2.500 TL</strong>
+              <span class="card-tag mb-0">Gece Keşfi</span>
+              <strong class="mono">2.500 TL</strong>
             </div>
             <h3 class="card-title">Gece Dalışı</h3>
             <p class="card-desc">Gün batımı sonrası fener ışığında bambaşka bir su altı ekosistemine tanık olun. Gece aktif olan su altı canlılarını yakından gözlemleyin.</p>
@@ -289,11 +265,11 @@
             <div class="brand-mark">
           <img src="assets/img/logo.png" alt="Erdek Dalış Kulübü Logosu" class="brand-logo-img" onerror="handleLogoError(this)" />
           <svg class="brand-fallback-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-  <path d="M20 3L34 8.5V19.5C34 27.8 27.9 34.4 20 37C12.1 34.4 6 27.8 6 19.5V8.5L20 3Z" stroke="#00d4ff" stroke-width="1.8" fill="rgba(0,212,255,0.08)"/>
-  <rect x="11.5" y="13.5" width="17" height="7.5" rx="3.5" stroke="#f0f9ff" stroke-width="1.6"/>
-  <path d="M20 21V29.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
-  <path d="M14.5 26.5C15.5 29 17.6 30.2 20 30.2C22.4 30.2 24.5 29 25.5 26.5" stroke="#14b8a6" stroke-width="1.7" stroke-linecap="round"/>
-  <circle cx="20" cy="10" r="1.4" fill="#00d4ff"/>
+  <path d="M20 3L34 8.5V19.5C34 27.8 27.9 34.4 20 37C12.1 34.4 6 27.8 6 19.5V8.5L20 3Z" stroke="#eef0f5" stroke-width="1.5"/>
+  <rect x="11.5" y="13.5" width="17" height="7.5" rx="3.5" stroke="#38bdf8" stroke-width="1.5"/>
+  <path d="M20 21V29.5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M14.5 26.5C15.5 29 17.6 30.2 20 30.2C22.4 30.2 24.5 29 25.5 26.5" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="20" cy="10" r="1.4" stroke="#eef0f5" stroke-width="1.5" fill="none"/>
 </svg>
         </div>
             <div class="brand-text">
